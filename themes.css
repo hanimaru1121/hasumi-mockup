@@ -270,3 +270,162 @@ body.has-mbar .theme-bar { bottom: 92px; }
   .t-lab .hero-img::after { display: none; }
   .t-lab .hero-text { min-height: 0; padding-top: 36px; padding-bottom: 56px; }
 }
+
+/* =========================================================
+   G 名入れ — ルラボの「その場で名前・日付・場所を打つラベル」を主役に。
+   再生紙の白、黒いタイプ文字、見出しはラベルの枠
+   ========================================================= */
+.t-label {
+  --kasumi: #f6f5f1; --paper: #efede7; --white: #fcfbf8; --ink: #141414; --sub: #4f4f4c; --faint: #696965;
+  --line: #d8d6cf; --matcha: #1e3326; --matcha-d: #10201a; --leaf: #6f9a35; --r: 0px;
+  --mincho: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  --type: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+}
+.sw-label { background: linear-gradient(135deg, #f6f5f1 50%, #141414 50%); }
+.t-label body { background-image: radial-gradient(rgba(90,80,60,.06) 1px, transparent 1px); background-size: 4px 4px; letter-spacing: .03em; }
+.t-label h1, .t-label h2, .t-label h3 { font-weight: 500; letter-spacing: .08em; }
+.t-label h2 { font-size: clamp(19px, 2vw, 24px); }
+.t-label .logo b { font-weight: 500; letter-spacing: .3em; font-size: 18px; }
+.t-label .logo span, .t-label .ft-bottom, .t-label .preset .pcode, .t-label .stepno, .t-label .review .who b, .t-label .price-row strong { font-family: var(--type); }
+.t-label .logo span { font-size: 12px; letter-spacing: .24em; color: var(--ink); }
+.t-label .site-header { background: rgba(246,245,241,.95); border-bottom: 1px solid var(--ink); }
+.t-label .demo-bar { background: #141414; color: #d9d9d4; }
+.t-label .gnav a { font-size: 13px; letter-spacing: .12em; }
+.t-label .btn { font-weight: 500; letter-spacing: .16em; font-size: 13.5px; min-height: 50px; }
+.t-label .btn.ghost { border-color: var(--ink); }
+.t-label .btn.ghost:hover { background: var(--ink); color: #f6f5f1; }
+.t-label .lang button[aria-pressed="true"], .t-label .cart-btn .count { background: var(--ink); color: #f6f5f1; }
+.t-label .lang, .t-label .cart-btn { border-color: var(--ink); }
+.t-label .hero { display: block; position: relative; min-height: min(760px, calc(100vh - var(--header-h) - 32px)); border-bottom: 1px solid var(--ink); }
+.t-label .hero-img { position: absolute; inset: 0; background: #f2f1ec; }
+.t-label .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(246,245,241,.85) 0%, rgba(246,245,241,.5) 34%, rgba(246,245,241,0) 50%); }
+.t-label .hero-text { position: relative; z-index: 1; max-width: 700px; min-height: inherit; grid-template-columns: 1fr; align-content: center; gap: 26px; }
+.t-label .hero-v { writing-mode: horizontal-tb; font-weight: 500; font-size: clamp(26px, 3vw, 40px); letter-spacing: .16em; line-height: 1.65; }
+/* 見出しの上に「打ったラベル」 */
+.t-label .hero-v::before { content: 'MATCHA No.__\A for ________\A TOKYO  __.__.____'; white-space: pre; display: inline-block; font-family: var(--type); font-size: 13px; line-height: 1.7; letter-spacing: .12em; color: var(--ink); background: #fcfbf8; border: 1px solid var(--ink); padding: 12px 18px; margin-bottom: 24px; font-weight: 400; }
+.t-label .hero-text .hero-side { align-self: start; max-width: 24em; }
+/* 節の見出しもラベル枠 */
+.t-label .sec-head h2 { display: inline-block; border: 1px solid var(--ink); background: var(--white); padding: 8px 16px; }
+.t-label .how li::before { content: 'No.' counter(how); font-family: var(--type); font-size: 14px; letter-spacing: .2em; color: var(--ink); }
+.t-label .sec { border-bottom: 1px dashed #bdbab1; }
+.t-label .how, .t-label .reviews, .t-label .faq-list, .t-label .items, .t-label .empty { border-top: 1px solid var(--ink); }
+.t-label .preset { background: var(--white); border: 1px solid var(--ink); }
+.t-label .preset .pcode { color: var(--ink); letter-spacing: .14em; }
+.t-label .opt label { background: var(--white); }
+.t-label .aside { background: var(--white); border: 1px solid var(--ink); }
+.t-label .split .ph img, .t-label .prose .ph img { filter: grayscale(.55) contrast(1.02); }
+.t-label .demo-note { background: #fff; color: #333; border-left-color: var(--ink); }
+.t-label .pbar .fill, .t-label .freebar .fill { background: var(--ink); }
+.t-label .site-footer { background: #141414; color: #cfcfca; }
+.t-label .ft .logo b, .t-label .ft .logo span { color: #f6f5f1; }
+.t-label .ft p, .t-label .ft h4 { color: #b4b4ae; }
+.t-label .ft-bottom { border-top-color: #2c2c2a; color: #9c9c96; letter-spacing: .2em; }
+@media (max-width: 920px) {
+  .t-label .hero { display: flex; flex-direction: column; min-height: 0; }
+  .t-label .hero-img { position: relative; inset: auto; order: -1; aspect-ratio: 4 / 3; }
+  .t-label .hero-img::after { display: none; }
+  .t-label .hero-text { min-height: 0; padding-top: 32px; padding-bottom: 56px; }
+}
+
+/* =========================================================
+   H 町家の工房 — 古い木・古いコンクリート・低い灯り。
+   工房を通りから見せる店。B 寄りの暗さに、真鍮と抹茶の緑
+   ========================================================= */
+.t-machiya {
+  --kasumi: #1d1915; --paper: #26211c; --white: #2c2620; --ink: #eee6d8; --sub: #bdb3a4; --faint: #8f8576;
+  --line: #3b342c; --matcha: #c4a066; --matcha-d: #a9874f; --leaf: #8db352; --r: 2px;
+  --mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+  --type: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+}
+.sw-machiya { background: linear-gradient(135deg, #1d1915 50%, #c4a066 50%); }
+.t-machiya .site-header { background: rgba(29,25,21,.9); border-bottom-color: #3b342c; }
+.t-machiya .demo-bar { background: #110e0b; color: #a89d8c; }
+.t-machiya h1, .t-machiya h2 { letter-spacing: .16em; font-weight: 500; }
+.t-machiya .logo span, .t-machiya .ft-bottom, .t-machiya .preset .pcode, .t-machiya .stepno { font-family: var(--type); }
+.t-machiya .btn, .t-machiya .opt input:checked + label, .t-machiya .chip.small[aria-pressed="true"], .t-machiya .axis-row dd button[aria-pressed="true"] { color: #1d1915; }
+.t-machiya .opt input:checked + label .sub { color: #4a3a20; }
+.t-machiya .btn.ghost { color: var(--ink); border-color: #6b6152; }
+.t-machiya .btn.ghost:hover { background: var(--ink); color: #1d1915; }
+.t-machiya .lang button[aria-pressed="true"], .t-machiya .cart-btn .count { background: var(--ink); color: #1d1915; }
+.t-machiya .lang, .t-machiya .cart-btn { border-color: #6b6152; }
+.t-machiya .tag, .t-machiya .toast, .t-machiya .chip:hover, .t-machiya .chip.small:hover, .t-machiya .skip { color: #1d1915; }
+.t-machiya .tag.opt-tag { background: transparent; color: var(--sub); border: 1px solid var(--line); }
+.t-machiya .hero { display: block; position: relative; min-height: min(820px, calc(100vh - var(--header-h) - 32px)); border-bottom: 0; }
+.t-machiya .hero-img { position: absolute; inset: 0; }
+.t-machiya .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,16,12,.9) 0%, rgba(20,16,12,.55) 36%, rgba(20,16,12,0) 60%); }
+.t-machiya .hero-text { position: relative; z-index: 1; max-width: 760px; min-height: inherit; align-items: end; }
+.t-machiya .hero-v { color: #f4ecdd; }
+.t-machiya .hero-v::after { content: 'KIYOSUMI-SHIRAKAWA — 店の奥ではなく、通りに面した場所で挽いています'; display: block; writing-mode: horizontal-tb; font-family: var(--type); font-size: 11px; letter-spacing: .12em; color: #c4a066; margin-top: 20px; max-width: 14em; line-height: 1.8; }
+.t-machiya .hero.en .hero-v::after { content: 'KIYOSUMI-SHIRAKAWA — ground at the front of the shop, in view of the street'; }
+.t-machiya .hero-side .lead { color: #d6ccbc; }
+.t-machiya .hero-text .hero-side { max-width: 22em; }
+.t-machiya .sec { border-bottom-color: #2f2923; }
+.t-machiya .how, .t-machiya .reviews, .t-machiya .faq-list, .t-machiya .items, .t-machiya .empty { border-top-color: var(--matcha); }
+.t-machiya .how li::before, .t-machiya .stepno, .t-machiya .preset .pcode, .t-machiya .review .who b { color: var(--matcha); }
+.t-machiya .split .ph img, .t-machiya .prose .ph img { filter: brightness(.8) sepia(.18) saturate(.85); }
+.t-machiya .demo-note { background: #2e2619; color: #dcc89c; border-left-color: #c4a066; }
+.t-machiya .pbar .track, .t-machiya .freebar .track { background: #3b342c; }
+.t-machiya .drawer-scrim { background: rgba(0,0,0,.6); }
+.t-machiya .mbar { background: #26211c; border-top-color: #3b342c; }
+.t-machiya .site-footer { background: #120f0c; }
+.t-machiya .ft-bottom { border-top-color: #2a241e; }
+@media (max-width: 920px) {
+  .t-machiya .hero { min-height: 660px; }
+  .t-machiya .hero-img::after { background: linear-gradient(0deg, rgba(20,16,12,.96) 0%, rgba(20,16,12,.72) 45%, rgba(20,16,12,.1) 80%); }
+  .t-machiya .hero-text { padding-top: 240px; }
+  .t-machiya .hero-v::after { max-width: none; }
+}
+
+/* =========================================================
+   I フィルム — 粒子のある白黒写真。色は抹茶の緑だけ。
+   淡い灰色の地、写真はすべて白黒に
+   ========================================================= */
+.t-film {
+  --kasumi: #ecebe8; --paper: #e3e2de; --white: #f6f5f3; --ink: #181818; --sub: #4e4e4c; --faint: #686866;
+  --line: #cfcecb; --matcha: #3f6b1c; --matcha-d: #2c4d12; --leaf: #6fa52e; --r: 0px;
+  --mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+  --type: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+}
+.sw-film { background: linear-gradient(135deg, #2a2a2a 50%, #6fa52e 50%); }
+.t-film body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.t-film h1, .t-film h2 { font-weight: 500; letter-spacing: .12em; }
+.t-film .logo span, .t-film .ft-bottom, .t-film .preset .pcode, .t-film .stepno, .t-film .price-row strong { font-family: var(--type); }
+.t-film .site-header { background: rgba(236,235,232,.94); }
+.t-film .demo-bar { background: #181818; color: #cfcfcc; }
+.t-film .btn { letter-spacing: .16em; font-weight: 500; }
+.t-film .hero { display: block; position: relative; min-height: min(800px, calc(100vh - var(--header-h) - 32px)); border-bottom: 0; background: #1a1a1a; }
+.t-film .hero-img { position: absolute; inset: 0; }
+.t-film .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,18,18,.75) 0%, rgba(18,18,18,.35) 40%, rgba(18,18,18,0) 60%); }
+.t-film .hero-text { position: relative; z-index: 1; max-width: 760px; min-height: inherit; align-items: end; }
+.t-film .hero-v { color: #f2f2ef; }
+.t-film .hero-v::after { content: 'FRAME 07 — KIYOSUMI, TOKYO'; display: block; writing-mode: horizontal-tb; font-family: var(--type); font-size: 11px; letter-spacing: .24em; color: #9fcf66; margin-top: 20px; }
+.t-film .hero-side .lead { color: #dcdcd8; }
+.t-film .hero-note { color: #b7b7b3; }
+.t-film .hero-text .hero-side { max-width: 22em; }
+.t-film .hero .btn.ghost { color: #f2f2ef; border-color: #f2f2ef; }
+.t-film .hero .btn.ghost:hover { background: #f2f2ef; color: #181818; }
+.t-film .split .ph img, .t-film .prose .ph img, .t-film .hero-img img { filter: grayscale(1) contrast(1.08); }
+.t-film .how li::before { content: '0' counter(how); font-family: var(--type); font-size: 13px; letter-spacing: .2em; color: var(--matcha); }
+.t-film .how, .t-film .reviews, .t-film .faq-list, .t-film .items, .t-film .empty { border-top: 1px solid var(--ink); }
+.t-film .preset { background: var(--white); }
+.t-film .site-footer { background: #181818; }
+.t-film .demo-note { background: #f6f5f3; color: #333; border-left-color: var(--matcha); }
+@media (max-width: 920px) {
+  .t-film .hero { min-height: 640px; }
+  .t-film .hero-img::after { background: linear-gradient(0deg, rgba(18,18,18,.95) 0%, rgba(18,18,18,.7) 45%, rgba(18,18,18,.05) 80%); }
+  .t-film .hero-text { padding-top: 230px; }
+}
+/* 調整（目視のあと） */
+.t-label .hero-v::before { display: block; width: max-content; }
+.t-film .hero-img::after { background: linear-gradient(90deg, rgba(18,18,18,.85) 0%, rgba(18,18,18,.6) 45%, rgba(18,18,18,0) 68%); }
+/* スマホ：H・I は写真を上、文字を下に（縦書きの重ねは狭い画面に入らない） */
+@media (max-width: 920px) {
+  .t-machiya .hero, .t-film .hero { display: flex; flex-direction: column; min-height: 0; }
+  .t-machiya .hero-img, .t-film .hero-img { position: relative; inset: auto; order: -1; aspect-ratio: 4 / 3; }
+  .t-machiya .hero-img::after, .t-film .hero-img::after { display: none; }
+  .t-machiya .hero-text, .t-film .hero-text { min-height: 0; padding-top: 36px; padding-bottom: 56px; grid-template-columns: 1fr; align-items: start; }
+  .t-machiya .hero-v, .t-film .hero-v { writing-mode: horizontal-tb; font-size: clamp(28px, 8vw, 36px); letter-spacing: .14em; line-height: 1.6; }
+  .t-machiya .hero-v::after, .t-film .hero-v::after { margin-top: 14px; }
+  .t-film .hero { background: #1a1a1a; }
+}
+@media (max-width: 920px) { .t-machiya .hero-v::after, .t-film .hero-v::after { white-space: normal; max-width: 100%; letter-spacing: .08em; } }
