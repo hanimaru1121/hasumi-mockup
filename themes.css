@@ -302,7 +302,7 @@ body.has-mbar .theme-bar { bottom: 92px; }
 .t-label .hero-text { position: relative; z-index: 1; max-width: 700px; min-height: inherit; grid-template-columns: 1fr; align-content: center; gap: 26px; }
 .t-label .hero-v { writing-mode: horizontal-tb; font-weight: 500; font-size: clamp(26px, 3vw, 40px); letter-spacing: .16em; line-height: 1.65; }
 /* 見出しの上に「打ったラベル」 */
-.t-label .hero-v::before { content: 'MATCHA No.__\A for ________\A TOKYO  __.__.____'; white-space: pre; display: inline-block; font-family: var(--type); font-size: 13px; line-height: 1.7; letter-spacing: .12em; color: var(--ink); background: #fcfbf8; border: 1px solid var(--ink); padding: 12px 18px; margin-bottom: 24px; font-weight: 400; }
+.t-label .hero-v::before { content: 'HASUMI\A ________  (お名前)\A No. _-_-_-_  (配合番号)'; white-space: pre; display: inline-block; font-family: var(--type); font-size: 13px; line-height: 1.7; letter-spacing: .12em; color: var(--ink); background: #fcfbf8; border: 1px solid var(--ink); padding: 12px 18px; margin-bottom: 24px; font-weight: 400; }
 .t-label .hero-text .hero-side { align-self: start; max-width: 24em; }
 /* 節の見出しもラベル枠 */
 .t-label .sec-head h2 { display: inline-block; border: 1px solid var(--ink); background: var(--white); padding: 8px 16px; }
@@ -329,51 +329,42 @@ body.has-mbar .theme-bar { bottom: 92px; }
 
 /* =========================================================
    H 町家の工房 — 古い木・古いコンクリート・低い灯り。
-   工房を通りから見せる店。B 寄りの暗さに、真鍮と抹茶の緑
+   B と D の間：トップの写真と足元は暗く、本文は明るい生成り。差し色は真鍮
    ========================================================= */
 .t-machiya {
-  --kasumi: #1d1915; --paper: #26211c; --white: #2c2620; --ink: #eee6d8; --sub: #bdb3a4; --faint: #8f8576;
-  --line: #3b342c; --matcha: #c4a066; --matcha-d: #a9874f; --leaf: #8db352; --r: 2px;
+  --kasumi: #f1ece4; --paper: #e8e1d6; --white: #faf7f2; --ink: #2a221b; --sub: #5d5246; --faint: #75695b;
+  --line: #d9cfc2; --matcha: #3a2d21; --matcha-d: #241b13; --brass: #8a6a37; --leaf: #6f9a35; --r: 2px;
   --mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
   --type: 'Courier Prime', 'Courier New', ui-monospace, monospace;
 }
-.sw-machiya { background: linear-gradient(135deg, #1d1915 50%, #c4a066 50%); }
-.t-machiya .site-header { background: rgba(29,25,21,.9); border-bottom-color: #3b342c; }
-.t-machiya .demo-bar { background: #110e0b; color: #a89d8c; }
+.sw-machiya { background: linear-gradient(135deg, #f1ece4 50%, #3a2d21 50%); }
+.t-machiya .site-header { background: rgba(241,236,228,.94); border-bottom-color: var(--line); }
+.t-machiya .demo-bar { background: #241b13; color: #cfc4b3; }
 .t-machiya h1, .t-machiya h2 { letter-spacing: .16em; font-weight: 500; }
 .t-machiya .logo span, .t-machiya .ft-bottom, .t-machiya .preset .pcode, .t-machiya .stepno { font-family: var(--type); }
-.t-machiya .btn, .t-machiya .opt input:checked + label, .t-machiya .chip.small[aria-pressed="true"], .t-machiya .axis-row dd button[aria-pressed="true"] { color: #1d1915; }
-.t-machiya .opt input:checked + label .sub { color: #4a3a20; }
-.t-machiya .btn.ghost { color: var(--ink); border-color: #6b6152; }
-.t-machiya .btn.ghost:hover { background: var(--ink); color: #1d1915; }
-.t-machiya .lang button[aria-pressed="true"], .t-machiya .cart-btn .count { background: var(--ink); color: #1d1915; }
-.t-machiya .lang, .t-machiya .cart-btn { border-color: #6b6152; }
-.t-machiya .tag, .t-machiya .toast, .t-machiya .chip:hover, .t-machiya .chip.small:hover, .t-machiya .skip { color: #1d1915; }
-.t-machiya .tag.opt-tag { background: transparent; color: var(--sub); border: 1px solid var(--line); }
-.t-machiya .hero { display: block; position: relative; min-height: min(820px, calc(100vh - var(--header-h) - 32px)); border-bottom: 0; }
+.t-machiya .lang button[aria-pressed="true"], .t-machiya .cart-btn .count { background: var(--matcha); color: #f1ece4; }
+.t-machiya .hero { display: block; position: relative; min-height: min(780px, calc(100vh - var(--header-h) - 32px)); border-bottom: 0; }
 .t-machiya .hero-img { position: absolute; inset: 0; }
 .t-machiya .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,16,12,.9) 0%, rgba(20,16,12,.55) 36%, rgba(20,16,12,0) 60%); }
 .t-machiya .hero-text { position: relative; z-index: 1; max-width: 760px; min-height: inherit; align-items: end; }
 .t-machiya .hero-v { color: #f4ecdd; }
-.t-machiya .hero-v::after { content: 'KIYOSUMI-SHIRAKAWA — 店の奥ではなく、通りに面した場所で挽いています'; display: block; writing-mode: horizontal-tb; font-family: var(--type); font-size: 11px; letter-spacing: .12em; color: #c4a066; margin-top: 20px; max-width: 14em; line-height: 1.8; }
-.t-machiya .hero.en .hero-v::after { content: 'KIYOSUMI-SHIRAKAWA — ground at the front of the shop, in view of the street'; }
-.t-machiya .hero-side .lead { color: #d6ccbc; }
+.t-machiya .hero-v::after { content: 'HASUMI MATCHA — KIYOSUMI, TOKYO'; display: block; writing-mode: horizontal-tb; font-family: var(--type); font-size: 11px; letter-spacing: .2em; color: #d2b47c; margin-top: 20px; }
+.t-machiya .hero-side .lead { color: #ddd3c3; }
+.t-machiya .hero-note { color: #bfb3a2; }
 .t-machiya .hero-text .hero-side { max-width: 22em; }
-.t-machiya .sec { border-bottom-color: #2f2923; }
-.t-machiya .how, .t-machiya .reviews, .t-machiya .faq-list, .t-machiya .items, .t-machiya .empty { border-top-color: var(--matcha); }
-.t-machiya .how li::before, .t-machiya .stepno, .t-machiya .preset .pcode, .t-machiya .review .who b { color: var(--matcha); }
-.t-machiya .split .ph img, .t-machiya .prose .ph img { filter: brightness(.8) sepia(.18) saturate(.85); }
-.t-machiya .demo-note { background: #2e2619; color: #dcc89c; border-left-color: #c4a066; }
-.t-machiya .pbar .track, .t-machiya .freebar .track { background: #3b342c; }
-.t-machiya .drawer-scrim { background: rgba(0,0,0,.6); }
-.t-machiya .mbar { background: #26211c; border-top-color: #3b342c; }
-.t-machiya .site-footer { background: #120f0c; }
-.t-machiya .ft-bottom { border-top-color: #2a241e; }
+.t-machiya .hero .btn { background: #c4a066; border-color: #c4a066; color: #1d1915; }
+.t-machiya .hero .btn:hover { background: #d6b57d; border-color: #d6b57d; }
+.t-machiya .hero .btn.ghost { background: transparent; color: #f4ecdd; border-color: #8c8070; }
+.t-machiya .hero .btn.ghost:hover { background: #f4ecdd; color: #1d1915; }
+.t-machiya .how, .t-machiya .reviews, .t-machiya .faq-list, .t-machiya .items, .t-machiya .empty { border-top-color: var(--brass); }
+.t-machiya .how li::before, .t-machiya .stepno, .t-machiya .preset .pcode, .t-machiya .review .who b { color: var(--brass); }
+.t-machiya .preset { background: var(--white); }
+.t-machiya .split .ph img, .t-machiya .prose .ph img { filter: sepia(.15) saturate(.85) brightness(.92); }
+.t-machiya .demo-note { background: #f3ead8; color: #4d3c1f; border-left-color: var(--brass); }
+.t-machiya .site-footer { background: #241b13; }
+.t-machiya .ft-bottom { border-top-color: #3a2d21; }
 @media (max-width: 920px) {
-  .t-machiya .hero { min-height: 660px; }
-  .t-machiya .hero-img::after { background: linear-gradient(0deg, rgba(20,16,12,.96) 0%, rgba(20,16,12,.72) 45%, rgba(20,16,12,.1) 80%); }
-  .t-machiya .hero-text { padding-top: 240px; }
-  .t-machiya .hero-v::after { max-width: none; }
+  .t-machiya .hero .btn.ghost { color: #f4ecdd; }
 }
 
 /* =========================================================
@@ -429,3 +420,4 @@ body.has-mbar .theme-bar { bottom: 92px; }
   .t-film .hero { background: #1a1a1a; }
 }
 @media (max-width: 920px) { .t-machiya .hero-v::after, .t-film .hero-v::after { white-space: normal; max-width: 100%; letter-spacing: .08em; } }
+@media (max-width: 920px) { .t-machiya .hero { background: #1f1913; } }
