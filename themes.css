@@ -302,7 +302,7 @@ body.has-mbar .theme-bar { bottom: 92px; }
 .t-label .hero-text { position: relative; z-index: 1; max-width: 700px; min-height: inherit; grid-template-columns: 1fr; align-content: center; gap: 26px; }
 .t-label .hero-v { writing-mode: horizontal-tb; font-weight: 500; font-size: clamp(26px, 3vw, 40px); letter-spacing: .16em; line-height: 1.65; }
 /* 見出しの上に「打ったラベル」 */
-.t-label .hero-v::before { content: 'HASUMI\A ________  (お名前)\A No. _-_-_-_  (配合番号)'; white-space: pre; display: inline-block; font-family: var(--type); font-size: 13px; line-height: 1.7; letter-spacing: .12em; color: var(--ink); background: #fcfbf8; border: 1px solid var(--ink); padding: 12px 18px; margin-bottom: 24px; font-weight: 400; }
+.t-label .hero-v::before { content: 'HASUMI\A AIKO\A No. 2-2-3-1'; white-space: pre; display: inline-block; font-family: var(--type); font-size: 13px; line-height: 1.7; letter-spacing: .12em; color: var(--ink); background: #fcfbf8; border: 1px solid var(--ink); padding: 12px 18px; margin-bottom: 24px; font-weight: 400; }
 .t-label .hero-text .hero-side { align-self: start; max-width: 24em; }
 /* 節の見出しもラベル枠 */
 .t-label .sec-head h2 { display: inline-block; border: 1px solid var(--ink); background: var(--white); padding: 8px 16px; }
