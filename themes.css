@@ -210,3 +210,63 @@ body.has-mbar .theme-bar { bottom: 92px; }
 
 .demo-back { color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px; white-space: nowrap; display: inline-block; padding: 2px 0; }
 .demo-back:hover, .demo-back:focus-visible { opacity: .75; }
+
+/* =========================================================
+   F 調合室 — B（深緑・真鍮）と D（白・余白）の中間。
+   実験室・調香室のような、タイプライター文字とクラフトのラベル
+   ========================================================= */
+.t-lab {
+  --kasumi: #f4f2ed; --paper: #ebe8e1; --white: #fbfaf7; --ink: #1d1f1c; --sub: #565851; --faint: #6c6e67;
+  --line: #d6d2c8; --matcha: #1c2a22; --matcha-d: #0f1813; --leaf: #6f9a35; --brass: #8a6d35; --r: 0px;
+  --mincho: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  --type: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+}
+.sw-lab { background: linear-gradient(135deg, #f4f2ed 50%, #1c2a22 50%); }
+.t-lab body { letter-spacing: .04em; }
+.t-lab h1, .t-lab h2, .t-lab h3 { font-weight: 400; letter-spacing: .1em; }
+.t-lab h2 { font-size: clamp(20px, 2.2vw, 26px); }
+.t-lab .logo b { font-weight: 500; letter-spacing: .32em; font-size: 18px; }
+.t-lab .logo span { font-family: var(--type); font-size: 12px; letter-spacing: .3em; color: var(--sub); }
+.t-lab .site-header { background: rgba(244,242,237,.94); border-bottom-color: var(--line); }
+.t-lab .gnav a { font-size: 13px; letter-spacing: .14em; }
+.t-lab .demo-bar { background: #1c2a22; color: #cfd3c8; }
+.t-lab .btn { font-weight: 400; letter-spacing: .2em; font-size: 13.5px; min-height: 50px; }
+.t-lab .btn.ghost { border-color: var(--ink); }
+.t-lab .btn.ghost:hover { background: var(--ink); color: #f4f2ed; }
+.t-lab .lang button[aria-pressed="true"], .t-lab .cart-btn .count { background: #1c2a22; color: #f4f2ed; }
+/* ヒーロー：写真を全面に、左の白壁に文字（D の白さ＋B の全面写真） */
+.t-lab .hero { display: block; position: relative; min-height: min(760px, calc(100vh - var(--header-h) - 32px)); border-bottom: 0; }
+.t-lab .hero-img { position: absolute; inset: 0; background: #e9e5dd; }
+.t-lab .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(244,242,237,.72) 0%, rgba(244,242,237,.35) 38%, rgba(244,242,237,0) 55%); }
+.t-lab .hero-text { position: relative; z-index: 1; max-width: 760px; min-height: inherit; grid-template-columns: 1fr; align-content: center; gap: 28px; }
+.t-lab .hero-v { writing-mode: horizontal-tb; font-weight: 400; font-size: clamp(26px, 3vw, 40px); letter-spacing: .22em; line-height: 1.7; }
+.t-lab .hero-v::before { content: 'BLENDED TO ORDER — TOKYO'; display: block; font-family: var(--type); font-size: 12px; letter-spacing: .3em; color: var(--brass); margin-bottom: 18px; line-height: 1; }
+.t-lab .hero-text .hero-side { align-self: start; max-width: 24em; }
+.t-lab .hero-side .lead { color: #3a3c37; }
+/* 番号・ラベルはタイプライター文字 */
+.t-lab .how li::before { content: 'No.0' counter(how); font-family: var(--type); font-size: 13px; letter-spacing: .24em; color: var(--brass); }
+.t-lab .preset .pcode, .t-lab .stepno, .t-lab .review .who b, .t-lab .price-row strong, .t-lab .ft-bottom { font-family: var(--type); }
+.t-lab .preset .pcode { color: var(--brass); letter-spacing: .14em; }
+.t-lab .sec { padding: clamp(72px, 10vw, 136px) 0; border-bottom: 0; }
+.t-lab .sec + .sec { border-top: 1px solid var(--line); }
+.t-lab .sec-head h2::after { content: ''; display: block; width: 28px; height: 1px; background: var(--brass); margin-top: 18px; }
+.t-lab .how, .t-lab .reviews, .t-lab .faq-list, .t-lab .items, .t-lab .empty { border-top: 1px solid var(--ink); }
+.t-lab .preset { background: var(--white); border: 1px solid var(--line); }
+.t-lab .review q { font-weight: 400; }
+.t-lab .opt label { background: var(--white); }
+.t-lab .aside { background: var(--white); }
+.t-lab .split .ph img, .t-lab .prose .ph img { filter: saturate(.75) contrast(.95); }
+.t-lab .demo-note { background: #efe8d8; color: #4d3f1f; border-left-color: var(--brass); }
+.t-lab .pbar .fill, .t-lab .freebar .fill { background: #1c2a22; }
+/* 足元は B の深緑 */
+.t-lab .site-footer { background: #1c2a22; color: #cfd3c8; }
+.t-lab .ft .logo b, .t-lab .ft .logo span { color: #f4f2ed; }
+.t-lab .ft p, .t-lab .ft h4 { color: #b5bbae; }
+.t-lab .ft-bottom { border-top-color: #2d3d33; color: #9aa293; letter-spacing: .2em; }
+.t-lab .mbar { background: #f4f2ed; }
+@media (max-width: 920px) {
+  .t-lab .hero { display: flex; flex-direction: column; min-height: 0; }
+  .t-lab .hero-img { position: relative; inset: auto; order: -1; aspect-ratio: 4 / 3; }
+  .t-lab .hero-img::after { display: none; }
+  .t-lab .hero-text { min-height: 0; padding-top: 36px; padding-bottom: 56px; }
+}

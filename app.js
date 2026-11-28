@@ -59,6 +59,7 @@
     { id: 'pop', k: 'C', ja: '抹茶スタンド', en: 'Matcha stand', dja: '明るい・若い', den: 'Bright, young' },
     { id: 'gallery', k: 'D', ja: '白いギャラリー', en: 'White gallery', dja: 'ミニマル', den: 'Minimal' },
     { id: 'shu', k: 'E', ja: '朱と和紙', en: 'Vermilion & washi', dja: '老舗・伝統', den: 'Traditional' },
+    { id: 'lab', k: 'F', ja: '調合室', en: 'Blending lab', dja: 'B×Dの中間・ラボ風', den: 'Between B & D, lab-like' },
   ];
   let themeOpen = window.innerWidth >= 760;
   function renderThemeBar() {
@@ -68,7 +69,7 @@
     bar.className = 'theme-bar' + (themeOpen ? ' open' : '');
     bar.innerHTML = `
       <button class="tb-toggle" data-tbtoggle aria-expanded="${themeOpen}"><span class="tb-dot"></span>${S.lang === 'ja' ? 'デザイン案' : 'Design'} <b>${cur.k}</b> ${L(cur)}</button>
-      <div class="tb-list" role="group" aria-label="${S.lang === 'ja' ? 'デザイン案' : 'Design'}">${THEMES.map((x) => `<button data-theme="${x.id}" aria-pressed="${x.id === S.theme}"><b>${x.k}</b><span>${L(x)}<small>${L({ ja: x.dja, en: x.den })}</small></span><i class="sw sw-${x.id}"></i></button>`).join('')}<a class="tb-all" href="index.html">${S.lang === 'ja' ? '5案を並べて見る' : 'Compare all 5'}</a></div>`;
+      <div class="tb-list" role="group" aria-label="${S.lang === 'ja' ? 'デザイン案' : 'Design'}">${THEMES.map((x) => `<button data-theme="${x.id}" aria-pressed="${x.id === S.theme}"><b>${x.k}</b><span>${L(x)}<small>${L({ ja: x.dja, en: x.den })}</small></span><i class="sw sw-${x.id}"></i></button>`).join('')}<a class="tb-all" href="index.html">${S.lang === 'ja' ? '6案を並べて見る' : 'Compare all 6'}</a></div>`;
   }
 
   /* ---------- 画面の外枠 ---------- */
@@ -77,7 +78,7 @@
     const qd = new URLSearchParams(location.search).get('d');
     if (qd && THEMES.some((x) => x.id === qd) && !renderChrome.qdUsed) { S.theme = qd; renderChrome.qdUsed = true; save(); }
     document.documentElement.className = 't-' + S.theme;
-    $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '5案の一覧に戻る' : 'Back to all 5 designs'}</a>`;
+    $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '6案の一覧に戻る' : 'Back to all 6 designs'}</a>`;
     const r = route().path;
     const nav = [['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
     const { count } = totals();
@@ -265,7 +266,7 @@
           <p class="hero-note">${t('hero_note')}</p>
         </div>
       </div>
-      <div class="hero-img"><img src="img/${({ kasumi: 'hero-can', yoru: 'hero-yoru', pop: 'hero-pop', gallery: 'hero-gallery', shu: 'hero-shu' })[S.theme]}.jpg" alt="${S.lang === 'ja' ? '抹茶の雫がかかった黒い缶と、抹茶をすくった茶匙' : 'A black tin with matcha powder spilling over it, beside a scoop of matcha'}" style="object-position:${({ kasumi: '72% 50%', yoru: '70% 50%', pop: '60% 50%', gallery: '50% 50%', shu: '60% 50%' })[S.theme]}"></div>
+      <div class="hero-img"><img src="img/${({ kasumi: 'hero-can', yoru: 'hero-yoru', pop: 'hero-pop', gallery: 'hero-gallery', shu: 'hero-shu', lab: 'hero-lab' })[S.theme]}.jpg" alt="${S.lang === 'ja' ? '抹茶の雫がかかった黒い缶と、抹茶をすくった茶匙' : 'A black tin with matcha powder spilling over it, beside a scoop of matcha'}" style="object-position:${({ kasumi: '72% 50%', yoru: '70% 50%', pop: '60% 50%', gallery: '50% 50%', shu: '60% 50%', lab: '62% 50%' })[S.theme]}"></div>
     </section>
 
     <section class="sec"><div class="wrap">
