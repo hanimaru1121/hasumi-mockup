@@ -14,9 +14,10 @@
     draft: { size: 30, b: 2, a: 2, u: 2, m: 2, name: '', wrap: 'none', card: '', sub: 'once', qty: 1 },
     co: { step: 0, email: '', last: '', first: '', lastK: '', firstK: '', zip: '', pref: '', city: '', bldg: '', tel: '', gift: false, rLast: '', rFirst: '', rLastK: '', rFirstK: '', rTel: '', hidePrice: true, date: '', time: '', pay: 'card', cardNo: '', cardExp: '', cardCvc: '', cardName: '', coupon: '', couponOk: false, agree: false },
     lastOrder: null,
+    sheet: { preset: 'first', size: 30, cont: 'tin', qty: 1 },
   });
   let S = fresh();
-  try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) S = Object.assign(fresh(), saved, { draft: Object.assign(fresh().draft, saved.draft), co: Object.assign(fresh().co, saved.co) }); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) S = Object.assign(fresh(), saved, { draft: Object.assign(fresh().draft, saved.draft), co: Object.assign(fresh().co, saved.co), sheet: Object.assign(fresh().sheet, saved.sheet) }); } catch (e) {}
   const save = () => { try { const co = Object.assign({}, S.co, { cardNo: '', cardExp: '', cardCvc: '', cardName: '' }); localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { co }))); } catch (e) {} };
 
   /* ---------- 文言・書式 ---------- */
@@ -26,6 +27,7 @@
   const code = (o) => `${o.b}-${o.a}-${o.u}-${o.m}`;
   const size = (id) => HS.SIZES.find((s) => s.id === +id) || HS.SIZES[0];
   const wrap = (id) => HS.WRAPS.find((w) => w.id === id) || HS.WRAPS[0];
+  const cont = (id) => HS.CONTAINERS.find((c) => c.id === id) || HS.CONTAINERS[0];
   const subp = (id) => HS.SUBS.find((s) => s.id === id) || HS.SUBS[0];
   const lv = (key, n) => HS.AXES.find((a) => a.key === key).levels[n - 1];
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -37,7 +39,8 @@
   /* ---------- 金額 ---------- */
   const unitPrice = (it) => {
     const tea = size(it.size).price, off = subp(it.sub).off;
-    return { tea, teaDisc: Math.round(tea * off), wrap: wrap(it.wrap).price, unit: Math.round(tea * (1 - off)) + wrap(it.wrap).price };
+    const c = cont(it.cont).price;
+    return { tea, teaDisc: Math.round(tea * off), wrap: wrap(it.wrap).price, cont: c, unit: Math.round(tea * (1 - off)) + wrap(it.wrap).price + c };
   };
   const lineTotal = (it) => unitPrice(it).unit * it.qty;
   const totals = () => {
@@ -83,7 +86,7 @@
     document.documentElement.className = 't-' + S.theme;
     $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '9案の一覧に戻る' : 'Back to all 9 designs'}</a>`;
     const r = route().path;
-    const nav = [['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
+    const nav = [['sheet', 'nav_sheet'], ['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
     const { count } = totals();
     $('#siteHeader').innerHTML = `
       <div class="wrap hd">
@@ -145,7 +148,7 @@
   function openMenu() {
     $('#menuBtn').setAttribute('aria-expanded', 'true');
     openDrawer(`${drHead('葉澄')}<div class="dr-body"><nav class="mnav">
-      <a href="#/">${S.lang === 'ja' ? 'トップ' : 'Home'}</a><a href="#/blend">${t('nav_blend')}</a><a href="#/about">${t('nav_about')}</a><a href="#/gift">${t('nav_gift')}</a><a href="#/faq">${t('nav_faq')}</a><a href="#/cart">${t('cart')}（${totals().count}）</a></nav></div>`, 'left');
+      <a href="#/">${S.lang === 'ja' ? 'トップ' : 'Home'}</a><a href="#/sheet">${t('nav_sheet')}</a><a href="#/blend">${t('nav_blend')}</a><a href="#/about">${t('nav_about')}</a><a href="#/gift">${t('nav_gift')}</a><a href="#/faq">${t('nav_faq')}</a><a href="#/cart">${t('cart')}（${totals().count}）</a></nav></div>`, 'left');
   }
 
   function freebar() {
@@ -157,7 +160,7 @@
     const w = wrap(it.wrap), sp = subp(it.sub);
     const parts = HS.AXES.map((a) => `${L(a)} <b>${L(lv(a.key, it[a.key]))}</b>`).join(S.lang === 'ja' ? '、' : ', ');
     return `${parts}<br>${S.lang === 'ja' ? 'お名前' : 'Name'} <b>${esc(it.name ? it.name.toUpperCase() : (S.lang === 'ja' ? 'なし（HASUMI）' : 'None (HASUMI)'))}</b>
-      ${it.wrap !== 'none' ? `<br>${t('wrap')} <b>${L(w)}</b>` : ''}${it.card ? `<br>${t('card')} <b>「${esc(it.card.length > 24 ? it.card.slice(0, 24) + '…' : it.card)}」</b>` : ''}
+      ${it.cont && it.cont !== 'tin' ? `<br>${S.lang === 'ja' ? '容器' : 'Container'} <b>${L(cont(it.cont))}</b>` : ''}${it.wrap !== 'none' ? `<br>${t('wrap')} <b>${L(w)}</b>` : ''}${it.card ? `<br>${t('card')} <b>「${esc(it.card.length > 24 ? it.card.slice(0, 24) + '…' : it.card)}」</b>` : ''}
       ${it.sub !== 'once' ? `<br><b>${L(sp)}</b>（10%OFF）` : ''}`;
   }
   function openAdded(it, updated, capped) {
@@ -533,7 +536,7 @@
   function summary() {
     const tt = totals();
     return `
-      <div class="items" style="border-top:0">${S.cart.map((it) => `<div class="item" style="grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0">${can(it)}<div><h3 style="font-size:15px">${it.size}g ・ ${code(it)}</h3><p class="meta" style="margin:2px 0 0">${esc(it.name ? it.name.toUpperCase() : 'HASUMI')}${it.wrap !== 'none' ? ' ・ ' + L(wrap(it.wrap)) : ''}${it.sub !== 'once' ? ' ・ ' + L(subp(it.sub)) : ''} ・ ×${it.qty}</p></div><div class="ip num" style="font-size:15px">${yen(lineTotal(it))}</div></div>`).join('')}</div>
+      <div class="items" style="border-top:0">${S.cart.map((it) => `<div class="item" style="grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0">${can(it)}<div><h3 style="font-size:15px">${it.size}g ・ ${code(it)}</h3><p class="meta" style="margin:2px 0 0">${esc(it.name ? it.name.toUpperCase() : 'HASUMI')}${it.cont && it.cont !== 'tin' ? ' ・ ' + L(cont(it.cont)) : ''}${it.wrap !== 'none' ? ' ・ ' + L(wrap(it.wrap)) : ''}${it.sub !== 'once' ? ' ・ ' + L(subp(it.sub)) : ''} ・ ×${it.qty}</p></div><div class="ip num" style="font-size:15px">${yen(lineTotal(it))}</div></div>`).join('')}</div>
       <div class="fl"><label for="f-coupon" style="font-size:13px">${t('coupon')}</label>
         <div class="coupon"><input class="input" id="f-coupon" data-co="coupon" value="${esc(S.co.coupon)}" autocomplete="off" placeholder="${ja() ? 'お持ちの方のみ' : 'If you have one'}"><button class="btn ghost" type="button" data-coupon>${t('coupon_apply')}</button></div>
         <p class="${S.co.couponOk ? 'ok' : 'err'}" id="couponMsg">${S.co.couponOk ? t('coupon_ok') : ''}</p></div>
@@ -613,7 +616,7 @@
         const nm = (l, f, lk, fk) => `${esc(l)} ${esc(f)}${ja() && lk ? `（${esc(lk)} ${esc(fk)}）` : ''}${ja() ? ' 様' : ''}`;
         const addr = `〒${esc(c.zip.replace(/^(\d{3})(\d{4})$/, '$1-$2'))} ${esc(c.pref)}${esc(c.city)} ${esc(c.bldg)}<br>${c.gift ? `${nm(c.rLast, c.rFirst, c.rLastK, c.rFirstK)}<br>${esc(c.rTel)}` : `${nm(c.last, c.first, c.lastK, c.firstK)}<br>${esc(c.tel)}`}`;
         const buyer = `${nm(c.last, c.first, c.lastK, c.firstK)}<br>${esc(c.email)} ・ ${esc(c.tel)}`;
-        const itemsHtml = S.cart.map((it) => `<p><b style="color:var(--ink)">${it.size}g ・ ${t('blend_no')} ${code(it)} × ${it.qty}</b><br>${ja() ? 'ラベル' : 'Label'}：${esc(it.name ? it.name.toUpperCase() : 'HASUMI')}${it.wrap !== 'none' ? `<br>${t('wrap')}：${L(wrap(it.wrap))}` : ''}${it.card ? `<br>${t('card')}：「${esc(it.card)}」` : ''}${it.sub !== 'once' ? `<br>${L(subp(it.sub))}（10%OFF）` : ''}</p>`).join('');
+        const itemsHtml = S.cart.map((it) => `<p><b style="color:var(--ink)">${it.size}g ・ ${t('blend_no')} ${code(it)} × ${it.qty}</b><br>${ja() ? 'ラベル' : 'Label'}：${esc(it.name ? it.name.toUpperCase() : 'HASUMI')}${it.cont && it.cont !== 'tin' ? `<br>${ja() ? '容器' : 'Container'}：${L(cont(it.cont))}` : ''}${it.wrap !== 'none' ? `<br>${t('wrap')}：${L(wrap(it.wrap))}` : ''}${it.card ? `<br>${t('card')}：「${esc(it.card)}」` : ''}${it.sub !== 'once' ? `<br>${L(subp(it.sub))}（10%OFF）` : ''}</p>`).join('');
         const payL = { card: `${t('pay_card')}（**** ${esc(c.cardNo.replace(/\s/g, '').slice(-4))}）`, apple: t('pay_apple'), konbini: t('pay_konbini'), cod: t('pay_cod') }[c.pay];
         body = `
         <section class="form-sec"><h2 tabindex="-1">${t('co_steps')[3]}</h2>
@@ -746,6 +749,76 @@
       <tr><th>${ja() ? 'お届け' : 'Delivery'}</th><td>${ja() ? '2営業日以内に発送。配送日は4日後以降から指定できます。' : 'Ships within 2 business days. Choose a date 4+ days out.'}</td></tr>
       <tr><th>${ja() ? '返品' : 'Returns'}</th><td>${ja() ? 'オーダーメイドのため、お客様都合の返品は承っていません。初回に限り30gで一度だけ作り直します。' : 'Made to order, so no returns for change of mind. First orders get one free 30g re-blend.'}</td></tr></table>`),
   };
+
+  /* ---------- 注文用紙（一枚の紙で選ぶ → ラベルを貼った商品 → 注文） ---------- */
+  const sheetItem = () => {
+    const sh = S.sheet, pr = HS.PRESETS.find((x) => x.id === sh.preset) || HS.PRESETS[0];
+    return { size: +sh.size, b: pr.b, a: pr.a, u: pr.u, m: pr.m, name: '', wrap: 'none', card: '', sub: 'once', qty: sh.qty, cont: sh.cont };
+  };
+  const sheetPreset = () => HS.PRESETS.find((x) => x.id === S.sheet.preset) || HS.PRESETS[0];
+  const box = (on) => `<i class="sq${on ? ' on' : ''}" aria-hidden="true"></i>`;
+  function sheetHtml() {
+    const sh = S.sheet, ja = S.lang === 'ja', it = sheetItem();
+    const row = (name, val, cur, main, sub) => `<label class="sh-opt"><input type="radio" name="${name}" value="${val}" ${String(cur) === String(val) ? 'checked' : ''}>${box(String(cur) === String(val))}<span class="sh-main">${main}</span>${sub ? `<span class="sh-sub">${sub}</span>` : ''}</label>`;
+    return `
+      <div class="sheet-desk"><form class="sheet" id="sheetForm" aria-label="${t('nav_sheet')}">
+        <div class="sh-top"><span>葉澄 HASUMI MATCHA</span><span>ORDER SHEET</span></div>
+        <h1 class="sh-title">${ja ? '注文用紙' : 'Order sheet'}</h1>
+        <fieldset><legend><span class="sh-n">01</span>${ja ? '種類' : 'Type'}</legend><div class="sh-grid two">
+          ${HS.PRESETS.map((p) => row('preset', p.id, sh.preset, L(p), L({ ja: p.dja, en: p.den }))).join('')}</div></fieldset>
+        <fieldset><legend><span class="sh-n">02</span>${ja ? 'グラム' : 'Grams'}</legend><div class="sh-grid three">
+          ${HS.SIZES.map((z) => row('size', z.id, sh.size, `${z.id}g`, yen(z.price))).join('')}</div></fieldset>
+        <fieldset><legend><span class="sh-n">03</span>${ja ? '容器' : 'Container'}</legend><div class="sh-grid three">
+          ${HS.CONTAINERS.map((c) => row('cont', c.id, sh.cont, L(c), c.price ? (c.price > 0 ? '+' : '−') + yen(Math.abs(c.price)) : '')).join('')}</div></fieldset>
+        <fieldset><legend><span class="sh-n">04</span>${ja ? '量' : 'Quantity'}</legend>
+          <div class="sh-qty"><button type="button" data-shq="-1" aria-label="${ja ? '減らす' : 'Less'}">−</button><output id="shQty">${sh.qty}</output><button type="button" data-shq="1" aria-label="${ja ? '増やす' : 'More'}">+</button></div></fieldset>
+        <div class="sh-foot"><div class="sh-total"><span>${ja ? '合計' : 'Total'}</span><b class="num" id="shTotal">${yen(lineTotal(it))}</b></div>
+          <button class="sh-go" type="button" data-sheetnext>${ja ? 'ラベルを貼る' : 'Label it'}　→</button></div>
+      </form></div>`;
+  }
+  views.sheet = {
+    title: () => t('nav_sheet'),
+    html: () => sheetHtml(),
+    mount: () => {
+      const f = $('#sheetForm');
+      f.addEventListener('change', (e) => {
+        const el = e.target; if (!el.name) return;
+        S.sheet[el.name] = el.name === 'size' ? +el.value : el.value; save();
+        $$(`input[name="${el.name}"]`, f).forEach((x) => x.nextElementSibling.classList.toggle('on', x.checked));
+        $('#shTotal').textContent = yen(lineTotal(sheetItem()));
+      });
+      f.addEventListener('click', (e) => {
+        if (e.target.closest('[data-sheetnext]')) { go('#/sheet/label'); return; }
+        const b = e.target.closest('[data-shq]'); if (!b) return;
+        S.sheet.qty = Math.max(1, Math.min(10, S.sheet.qty + +b.dataset.shq)); save();
+        $('#shQty').textContent = S.sheet.qty; $('#shTotal').textContent = yen(lineTotal(sheetItem()));
+      });
+    },
+  };
+  views['sheet/label'] = {
+    title: () => (S.lang === 'ja' ? 'ラベルを貼った商品' : 'Your labeled tea'),
+    html: () => {
+      const ja = S.lang === 'ja', it = sheetItem(), pr = sheetPreset(), c = cont(it.cont), [l, tp, w, h] = c.box;
+      const lines = ['HASUMI', pr.en.toUpperCase(), `${it.size}g`, `No. ${code(it)}`];
+      return `
+      <div class="sheet-desk"><div class="sheet sheet-done">
+        <div class="sh-top"><span>葉澄 HASUMI MATCHA</span><span>ORDER SHEET</span></div>
+        <div class="stage"><img src="img/${c.img}.jpg" alt="${esc(L(c))}">
+          <div class="plabel" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%">${lines.map((x, i) => `<span class="pl-l pl-${i}" style="--n:${x.length};--d:${0.9 + i * 0.45}s">${esc(x)}</span>`).join('')}</div></div>
+        <p class="sh-sum"><span>${esc(L(pr))} ・ ${it.size}g ・ ${esc(L(c))} × ${it.qty}</span><b class="num">${yen(lineTotal(it))}</b></p>
+        <div class="sh-foot"><a class="sh-back" href="#/sheet">← ${ja ? '用紙に戻る' : 'Back to the sheet'}</a><button class="sh-go" type="button" data-sheetorder>${ja ? 'この内容で注文する' : 'Order this'}　→</button></div>
+      </div></div>`;
+    },
+    mount: () => {
+      $('[data-sheetorder]').addEventListener('click', () => {
+        const it = sheetItem();
+        const same = S.cart.find((x) => ['size', 'b', 'a', 'u', 'm', 'name', 'wrap', 'card', 'sub', 'cont'].every((k) => x[k] === it[k]));
+        if (same) same.qty = Math.min(10, same.qty + it.qty);
+        else S.cart.push(Object.assign(it, { id: Math.random().toString(36).slice(2, 9) }));
+        S.co.step = 0; save(); go('#/checkout');
+      });
+    },
+  };
   views.notfound = { html: () => `<div class="wrap"><div class="page-head"><h1>${t('notfound')}</h1></div><p><a class="link" href="#/">${t('done_home')}</a></p><div style="height:120px"></div></div>` };
 
   /* ---------- イベント ---------- */
@@ -861,7 +934,7 @@
       let updated = false, capped = false;
       if (editId) { const i = S.cart.findIndex((x) => x.id === editId); if (i > -1) { S.cart[i] = Object.assign(it, { id: editId }); updated = true; } }
       if (!updated) {
-        const same = S.cart.find((x) => ['size', 'b', 'a', 'u', 'm', 'name', 'wrap', 'card', 'sub'].every((k) => x[k] === it[k]));
+        const same = S.cart.find((x) => ['size', 'b', 'a', 'u', 'm', 'name', 'wrap', 'card', 'sub', 'cont'].every((k) => x[k] === it[k]));
         if (same) { capped = same.qty + it.qty > 10; same.qty = Math.min(10, same.qty + it.qty); Object.assign(it, same); }
         else S.cart.push(Object.assign(it, { id: Math.random().toString(36).slice(2, 9) }));
       }
