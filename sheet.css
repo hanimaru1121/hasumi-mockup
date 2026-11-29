@@ -83,3 +83,9 @@
 .one-label .stage { margin-top: 22px; }
 @keyframes one-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .one-label-in { animation: none; } }
+
+/* 完全なペライチ：ヘッダーはロゴと言語だけ、フッターは必要な表示だけ */
+.is-one .hd { justify-content: space-between; }
+.one-ft { display: grid; justify-items: center; gap: 14px; text-align: center; padding-top: 12px; }
+.one-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 0; font-size: 13px; }
+.one-legal a { color: inherit; opacity: .8; }

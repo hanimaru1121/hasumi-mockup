@@ -85,13 +85,31 @@
     $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '6案の一覧に戻る' : 'Back to all 6 designs'}</a>`;
     const r = route().path;
     const nav = [['sheet', 'nav_sheet'], ['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
-    const one = r === 'one';
+    if (r !== 'one' && !/^(checkout|complete|legal\/)/.test(r)) S.coFrom = null;
+    const one = r === 'one' || (S.coFrom === 'one' && /^(checkout|complete|legal\/)/.test(r));
     const { count } = totals();
+    document.body.classList.toggle('is-one', one);
+    if (one) {
+      $('#siteHeader').innerHTML = `
+      <div class="wrap hd">
+        <span class="logo" aria-label="葉澄 HASUMI MATCHA"><b>葉澄</b><span>HASUMI MATCHA</span></span>
+        <div class="hd-right"><div class="lang" role="group" aria-label="Language">
+          <button data-lang="ja" aria-pressed="${S.lang === 'ja'}">日本語</button><button data-lang="en" aria-pressed="${S.lang === 'en'}">EN</button>
+        </div></div>
+      </div>`;
+      $('#siteFooter').innerHTML = `
+      <div class="wrap one-ft">
+        <span class="logo"><b>葉澄</b><span>HASUMI MATCHA</span></span>
+        <p class="one-legal"><a href="#/legal/shipping">${t('legal_ship')}</a><a href="#/legal/tokusho">${t('legal_tokusho')}</a><a href="#/legal/privacy">${t('legal_privacy')}</a><a href="mailto:hello@example.com">${t('contact')}</a></p>
+        <div class="ft-bottom">© HASUMI MATCHA — mockup</div>
+      </div>`;
+      return;
+    }
     $('#siteHeader').innerHTML = `
       <div class="wrap hd">
         <button class="menu-btn" id="menuBtn" aria-label="${t('menu')}" aria-expanded="false"><i></i><i></i><i></i></button>
-        <a class="logo" href="${one ? '#/one' : '#/'}" aria-label="葉澄 HASUMI MATCHA"><b>葉澄</b><span>HASUMI MATCHA</span></a>
-        <nav class="gnav" aria-label="main">${one ? oneNav().map(([id, l]) => `<a href="#/one" data-jump="${id}">${l}</a>`).join('') : nav.map(([p, k]) => `<a href="#/${p}" ${r === p ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('')}</nav>
+        <a class="logo" href="#/" aria-label="葉澄 HASUMI MATCHA"><b>葉澄</b><span>HASUMI MATCHA</span></a>
+        <nav class="gnav" aria-label="main">${nav.map(([p, k]) => `<a href="#/${p}" ${r === p ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('')}</nav>
         <div class="hd-right">
           <div class="lang" role="group" aria-label="Language">
             <button data-lang="ja" aria-pressed="${S.lang === 'ja'}">日本語</button><button data-lang="en" aria-pressed="${S.lang === 'en'}">EN</button>
@@ -111,9 +129,6 @@
         <div class="ft-bottom">© HASUMI MATCHA — mockup</div>
       </div>`;
   }
-  const oneNav = () => S.lang === 'ja'
-    ? [['order', '注文する'], ['how', '届くまで'], ['shop', 'お店'], ['voice', 'お客様の声'], ['faq', 'よくある質問']]
-    : [['order', 'Order'], ['how', 'How it works'], ['shop', 'The shop'], ['voice', 'Reviews'], ['faq', 'FAQ']];
   function jump(id) {
     const el = document.getElementById('o-' + id); if (!el) return;
     const top = el.getBoundingClientRect().top + scrollY - ($('#siteHeader') ? $('#siteHeader').offsetHeight : 0) - 8;
@@ -154,7 +169,6 @@
 
   function openMenu() {
     $('#menuBtn').setAttribute('aria-expanded', 'true');
-    if (route().path === 'one') { openDrawer(`${drHead('葉澄')}<div class="dr-body"><nav class="mnav">${oneNav().map(([id, l]) => `<a href="#/one" data-jump="${id}">${l}</a>`).join('')}<a href="#/cart">${t('cart')}（${totals().count}）</a></nav></div>`, 'left'); return; }
     openDrawer(`${drHead('葉澄')}<div class="dr-body"><nav class="mnav">
       <a href="#/">${S.lang === 'ja' ? 'トップ' : 'Home'}</a><a href="#/sheet">${t('nav_sheet')}</a><a href="#/blend">${t('nav_blend')}</a><a href="#/about">${t('nav_about')}</a><a href="#/gift">${t('nav_gift')}</a><a href="#/faq">${t('nav_faq')}</a><a href="#/cart">${t('cart')}（${totals().count}）</a></nav></div>`, 'left');
   }
@@ -560,7 +574,7 @@
   views.checkout = {
     title: () => t('co_title'),
     html: () => {
-      if (!S.cart.length) { setTimeout(() => location.replace('#/cart')); return ''; }
+      if (!S.cart.length) { setTimeout(() => location.replace(S.coFrom === 'one' ? '#/one' : '#/cart')); return ''; }
       if (S.co.step >= 3 && S.co.pay === 'card' && !S.co.cardNo) S.co.step = 2;
       if (S.co.date && S.co.date < localISO(etaDate())) S.co.date = '';
       const st = S.co.step, c = S.co;
@@ -629,7 +643,7 @@
         body = `
         <section class="form-sec"><h2 tabindex="-1">${t('co_steps')[3]}</h2>
           <p class="help" style="margin:0">${t('review_note')}</p>
-          <div class="review-block"><header><h3>${ja() ? 'ご注文の品' : 'Items'}</h3><a class="link" href="#/cart">${t('edit_step')}</a></header>${itemsHtml}</div>
+          <div class="review-block"><header><h3>${ja() ? 'ご注文の品' : 'Items'}</h3><a class="link" href="${S.coFrom === 'one' ? '#/one' : '#/cart'}">${t('edit_step')}</a></header>${itemsHtml}</div>
           <div class="review-block"><header><h3>${c.gift ? (ja() ? 'お届け先（贈る相手）' : 'Recipient') : (ja() ? 'お届け先（ご自宅）' : 'Ship to')}</h3><button class="link" data-gostep="0">${t('edit_step')}</button></header><p>${addr}${c.gift && c.hidePrice ? `<br>${ja() ? '納品書に金額は載せません' : 'Prices hidden on packing slip'}` : ''}</p></div>
           <div class="review-block"><header><h3>${ja() ? 'ご注文者（あなた）' : 'Buyer'}</h3><button class="link" data-gostep="0">${t('edit_step')}</button></header><p>${buyer}</p></div>
           <div class="review-block"><header><h3>${t('co_steps')[1]}</h3><button class="link" data-gostep="1">${t('edit_step')}</button></header><p>${t('ship_std')} ・ ${c.date ? fmtDate(new Date(c.date + 'T00:00')) : t('date_any')} ・ ${c.time || t('time_any')}</p></div>
@@ -645,7 +659,7 @@
             ${stepsBar}
             <form id="coForm" novalidate>${body}
               <div class="co-nav">
-                ${st > 0 ? `<button type="button" class="back" data-back>${t('back')}</button>` : `<a class="back" href="#/cart" style="text-decoration:underline">${t('cart')}${ja() ? 'に戻る' : ''}</a>`}
+                ${st > 0 ? `<button type="button" class="back" data-back>${t('back')}</button>` : S.coFrom === 'one' ? `<a class="back" href="#/one" style="text-decoration:underline">${ja() ? '戻る' : 'Back'}</a>` : `<a class="back" href="#/cart" style="text-decoration:underline">${t('cart')}${ja() ? 'に戻る' : ''}</a>`}
                 <button class="btn" type="submit">${st === 3 ? `${t('place')}（${yen(tt.total)}）` : t('next')}</button>
               </div>
             </form>
@@ -687,7 +701,7 @@
           ${o.tt && o.tt.cod ? `<div><dt>${ja() ? '代引き手数料' : 'COD fee'}</dt><dd class="num">${yen(o.tt.cod)}</dd></div>` : ''}
           <div><dt><b style="color:var(--ink)">${t('total')}</b></dt><dd class="num"><b>${yen(o.total)}</b></dd></div></dl></div>
         <div style="display:grid;gap:12px"><h2 style="font-size:20px">${t('done_next')}</h2><ol>${t('done_steps').map((s) => `<li>${s.replace('{d}', fmtDate(d))}</li>`).join('')}</ol></div>
-        <div class="done-acts"><a class="btn" href="#/blend?preset=">${t('done_again')}</a><a class="btn ghost" href="#/">${t('done_home')}</a></div>
+        <div class="done-acts">${S.coFrom === 'one' ? `<a class="btn ghost" href="#/one">${t('done_home')}</a>` : `<a class="btn" href="#/blend?preset=">${t('done_again')}</a><a class="btn ghost" href="#/">${t('done_home')}</a>`}</div>
       </div></div>`;
     },
   };
@@ -885,7 +899,7 @@
       const box = $('#oneLabel'), ja = S.lang === 'ja';
       const paint = () => {
         box.innerHTML = `<div class="one-label-in">${labelStage()}
-          <div class="sh-foot"><span></span><button class="sh-go" type="button" data-oneadd>${ja ? 'カートに入れる' : 'Add to cart'}</button></div></div>`;
+          <div class="sh-foot"><span></span><button class="sh-go" type="button" data-oneadd>${ja ? 'この内容で注文する' : 'Order this'}　→</button></div></div>`;
       };
       mountSheet(() => {
         paint(); box.hidden = false;
@@ -895,7 +909,7 @@
       }, () => { if (!box.hidden) paint(); });
       box.addEventListener('click', (e) => {
         if (!e.target.closest('[data-oneadd]')) return;
-        const r = sheetToCart(); bumpCart(); openAdded(r.it, r.updated, r.capped);
+        S.cart = []; sheetToCart(); S.co.step = 0; S.coFrom = 'one'; save(); go('#/checkout');
       });
     },
   };
