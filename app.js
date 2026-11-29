@@ -82,7 +82,7 @@
     const qd = new URLSearchParams(location.search).get('d');
     if (qd && THEMES.some((x) => x.id === qd) && !renderChrome.qdUsed) { S.theme = qd; renderChrome.qdUsed = true; save(); }
     document.documentElement.className = 't-' + S.theme;
-    $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '6案の一覧に戻る' : 'Back to all 6 designs'}</a>`;
+    $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '一覧に戻る' : 'All designs'}</a>`;
     const r = route().path;
     const nav = [['sheet', 'nav_sheet'], ['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
     if (r !== 'one' && !/^(checkout|complete|legal\/)/.test(r)) S.coFrom = null;
