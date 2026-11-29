@@ -9,7 +9,7 @@
   /* ---------- 状態 ---------- */
   const fresh = () => ({
     lang: 'ja',
-    theme: 'kasumi',
+    theme: 'lab',
     cart: [],
     draft: { size: 30, b: 2, a: 2, u: 2, m: 2, name: '', wrap: 'none', card: '', sub: 'once', qty: 1 },
     co: { step: 0, email: '', last: '', first: '', lastK: '', firstK: '', zip: '', pref: '', city: '', bldg: '', tel: '', gift: false, rLast: '', rFirst: '', rLastK: '', rFirstK: '', rTel: '', hidePrice: true, date: '', time: '', pay: 'card', cardNo: '', cardExp: '', cardCvc: '', cardName: '', coupon: '', couponOk: false, agree: false },
@@ -18,6 +18,7 @@
   });
   let S = fresh();
   try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) S = Object.assign(fresh(), saved, { draft: Object.assign(fresh().draft, saved.draft), co: Object.assign(fresh().co, saved.co), sheet: Object.assign(fresh().sheet, saved.sheet) }); } catch (e) {}
+  if (!['yoru', 'gallery', 'lab', 'label', 'machiya', 'film'].includes(S.theme)) S.theme = 'lab';
   const save = () => { try { const co = Object.assign({}, S.co, { cardNo: '', cardExp: '', cardCvc: '', cardName: '' }); localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { co }))); } catch (e) {} };
 
   /* ---------- 文言・書式 ---------- */
@@ -57,11 +58,8 @@
 
   /* ---------- デザイン案（友人に見せるための切り替え） ---------- */
   const THEMES = [
-    { id: 'kasumi', k: 'A', ja: '霞', en: 'Kasumi', dja: '静か・上品', den: 'Quiet, refined' },
     { id: 'yoru', k: 'B', ja: '夜の茶室', en: 'Night tea room', dja: '高級・落ち着き', den: 'Luxurious, calm' },
-    { id: 'pop', k: 'C', ja: '抹茶スタンド', en: 'Matcha stand', dja: '明るい・若い', den: 'Bright, young' },
     { id: 'gallery', k: 'D', ja: '白いギャラリー', en: 'White gallery', dja: 'ミニマル', den: 'Minimal' },
-    { id: 'shu', k: 'E', ja: '朱と和紙', en: 'Vermilion & washi', dja: '老舗・伝統', den: 'Traditional' },
     { id: 'lab', k: 'F', ja: '調合室', en: 'Blending lab', dja: 'B×Dの中間・ラボ風', den: 'Between B & D, lab-like' },
     { id: 'label', k: 'G', ja: '名入れ', en: 'The label', dja: 'ラベルが主役・白と黒', den: 'Label-led, black & white' },
     { id: 'machiya', k: 'H', ja: '町家の工房', en: 'Machiya workshop', dja: '古い木と灯り・工房を見せる', den: 'Old wood, open workshop' },
@@ -75,7 +73,7 @@
     bar.className = 'theme-bar' + (themeOpen ? ' open' : '');
     bar.innerHTML = `
       <button class="tb-toggle" data-tbtoggle aria-expanded="${themeOpen}"><span class="tb-dot"></span>${S.lang === 'ja' ? 'デザイン案' : 'Design'} <b>${cur.k}</b> ${L(cur)}</button>
-      <div class="tb-list" role="group" aria-label="${S.lang === 'ja' ? 'デザイン案' : 'Design'}">${THEMES.map((x) => `<button data-theme="${x.id}" aria-pressed="${x.id === S.theme}"><b>${x.k}</b><span>${L(x)}<small>${L({ ja: x.dja, en: x.den })}</small></span><i class="sw sw-${x.id}"></i></button>`).join('')}<a class="tb-all" href="index.html">${S.lang === 'ja' ? '9案を並べて見る' : 'Compare all 9'}</a></div>`;
+      <div class="tb-list" role="group" aria-label="${S.lang === 'ja' ? 'デザイン案' : 'Design'}">${THEMES.map((x) => `<button data-theme="${x.id}" aria-pressed="${x.id === S.theme}"><b>${x.k}</b><span>${L(x)}<small>${L({ ja: x.dja, en: x.den })}</small></span><i class="sw sw-${x.id}"></i></button>`).join('')}<a class="tb-all" href="index.html">${S.lang === 'ja' ? '6案を並べて見る' : 'Compare all 6'}</a></div>`;
   }
 
   /* ---------- 画面の外枠 ---------- */
@@ -84,7 +82,7 @@
     const qd = new URLSearchParams(location.search).get('d');
     if (qd && THEMES.some((x) => x.id === qd) && !renderChrome.qdUsed) { S.theme = qd; renderChrome.qdUsed = true; save(); }
     document.documentElement.className = 't-' + S.theme;
-    $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '9案の一覧に戻る' : 'Back to all 9 designs'}</a>`;
+    $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '6案の一覧に戻る' : 'Back to all 6 designs'}</a>`;
     const r = route().path;
     const nav = [['sheet', 'nav_sheet'], ['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
     const one = r === 'one';
