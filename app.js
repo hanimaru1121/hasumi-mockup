@@ -785,7 +785,7 @@
     return `
       <div class="sheet-desk"><form class="sheet" id="sheetForm" aria-label="${t('nav_sheet')}">
         <div class="sh-top"><span>葉澄 HASUMI MATCHA</span><span>ORDER SHEET</span></div>
-        <${o.h || 'h1'} class="sh-title">${ja ? '注文用紙' : 'Order sheet'}</${o.h || 'h1'}>
+        <${o.h || 'h1'} class="sr-only">${ja ? 'ご注文' : 'Order'}</${o.h || 'h1'}>
         <fieldset><legend><span class="sh-n">01</span>${ja ? '種類' : 'Type'}</legend><div class="sh-grid two">
           ${HS.PRESETS.map((p) => row('preset', p.id, sh.preset, L(p), L({ ja: p.dja, en: p.den }))).join('')}</div></fieldset>
         <fieldset><legend><span class="sh-n">02</span>${ja ? 'グラム' : 'Grams'}</legend><div class="sh-grid three">
@@ -892,7 +892,7 @@
     <section class="sec" id="o-faq"><div class="wrap">
       <div class="sec-head"><h2>${t('nav_faq')}</h2></div>
       ${faqList(HS.FAQ)}
-      <p style="margin-top:36px"><button class="btn" data-jump="order">${ja ? '注文用紙に戻る' : 'Back to the order sheet'}</button></p>
+      <p style="margin-top:36px"><button class="btn" data-jump="order">${ja ? '注文する' : 'Order now'}</button></p>
     </div></section>`;
     },
     mount: () => {

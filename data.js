@@ -125,7 +125,7 @@ HS.FAQ = [
 HS.T = {
   ja: {
     demo: 'モックアップ（試作）です。注文・決済は行われず、入力内容はこの端末の外に送られません。',
-    nav_sheet: '注文用紙', nav_blend: '配合をつくる', nav_about: '抹茶と店のこと', nav_gift: '贈り物', nav_faq: 'よくある質問',
+    nav_sheet: '注文する', nav_blend: '配合をつくる', nav_about: '抹茶と店のこと', nav_gift: '贈り物', nav_faq: 'よくある質問',
     cart: 'カート', menu: 'メニュー', close: '閉じる',
     hero_v: '好みの抹茶を、\n一缶ずつ。',
     hero_lead: '苦味・香り・うまみ・口当たりを選ぶと、東京・清澄白河の店舗でその日のうちにブレンドし、お名前入りの缶でお届けします。',
@@ -219,7 +219,7 @@ HS.T = {
   },
   en: {
     demo: 'This is a mockup. No orders or payments are processed, and nothing you enter leaves this device.',
-    nav_sheet: 'Order sheet', nav_blend: 'Make your blend', nav_about: 'Our tea & shop', nav_gift: 'Gifts', nav_faq: 'FAQ',
+    nav_sheet: 'Order', nav_blend: 'Make your blend', nav_about: 'Our tea & shop', nav_gift: 'Gifts', nav_faq: 'FAQ',
     cart: 'Cart', menu: 'Menu', close: 'Close',
     hero_v: 'Matcha blended\nfor you, one tin\nat a time.',
     hero_lead: 'Choose bitterness, aroma, umami, and mouthfeel. We blend it the same day at our Kiyosumi-Shirakawa shop in Tokyo and send it in a tin with your name.',
