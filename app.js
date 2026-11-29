@@ -87,12 +87,13 @@
     $('#demoBar').innerHTML = `${t('demo')}<a class="demo-back" href="index.html">${S.lang === 'ja' ? '9案の一覧に戻る' : 'Back to all 9 designs'}</a>`;
     const r = route().path;
     const nav = [['sheet', 'nav_sheet'], ['blend', 'nav_blend'], ['about', 'nav_about'], ['gift', 'nav_gift'], ['faq', 'nav_faq']];
+    const one = r === 'one';
     const { count } = totals();
     $('#siteHeader').innerHTML = `
       <div class="wrap hd">
         <button class="menu-btn" id="menuBtn" aria-label="${t('menu')}" aria-expanded="false"><i></i><i></i><i></i></button>
-        <a class="logo" href="#/" aria-label="葉澄 HASUMI MATCHA"><b>葉澄</b><span>HASUMI MATCHA</span></a>
-        <nav class="gnav" aria-label="main">${nav.map(([p, k]) => `<a href="#/${p}" ${r === p ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('')}</nav>
+        <a class="logo" href="${one ? '#/one' : '#/'}" aria-label="葉澄 HASUMI MATCHA"><b>葉澄</b><span>HASUMI MATCHA</span></a>
+        <nav class="gnav" aria-label="main">${one ? oneNav().map(([id, l]) => `<a href="#/one" data-jump="${id}">${l}</a>`).join('') : nav.map(([p, k]) => `<a href="#/${p}" ${r === p ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('')}</nav>
         <div class="hd-right">
           <div class="lang" role="group" aria-label="Language">
             <button data-lang="ja" aria-pressed="${S.lang === 'ja'}">日本語</button><button data-lang="en" aria-pressed="${S.lang === 'en'}">EN</button>
@@ -111,6 +112,14 @@
         </div>
         <div class="ft-bottom">© HASUMI MATCHA — mockup</div>
       </div>`;
+  }
+  const oneNav = () => S.lang === 'ja'
+    ? [['order', '注文する'], ['how', '届くまで'], ['shop', 'お店'], ['voice', 'お客様の声'], ['faq', 'よくある質問']]
+    : [['order', 'Order'], ['how', 'How it works'], ['shop', 'The shop'], ['voice', 'Reviews'], ['faq', 'FAQ']];
+  function jump(id) {
+    const el = document.getElementById('o-' + id); if (!el) return;
+    const top = el.getBoundingClientRect().top + scrollY - ($('#siteHeader') ? $('#siteHeader').offsetHeight : 0) - 8;
+    scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function bumpCart() {
     const { count } = totals();
@@ -147,6 +156,7 @@
 
   function openMenu() {
     $('#menuBtn').setAttribute('aria-expanded', 'true');
+    if (route().path === 'one') { openDrawer(`${drHead('葉澄')}<div class="dr-body"><nav class="mnav">${oneNav().map(([id, l]) => `<a href="#/one" data-jump="${id}">${l}</a>`).join('')}<a href="#/cart">${t('cart')}（${totals().count}）</a></nav></div>`, 'left'); return; }
     openDrawer(`${drHead('葉澄')}<div class="dr-body"><nav class="mnav">
       <a href="#/">${S.lang === 'ja' ? 'トップ' : 'Home'}</a><a href="#/sheet">${t('nav_sheet')}</a><a href="#/blend">${t('nav_blend')}</a><a href="#/about">${t('nav_about')}</a><a href="#/gift">${t('nav_gift')}</a><a href="#/faq">${t('nav_faq')}</a><a href="#/cart">${t('cart')}（${totals().count}）</a></nav></div>`, 'left');
   }
@@ -757,13 +767,13 @@
   };
   const sheetPreset = () => HS.PRESETS.find((x) => x.id === S.sheet.preset) || HS.PRESETS[0];
   const box = (on) => `<i class="sq${on ? ' on' : ''}" aria-hidden="true"></i>`;
-  function sheetHtml() {
+  function sheetHtml(o = {}) {
     const sh = S.sheet, ja = S.lang === 'ja', it = sheetItem();
     const row = (name, val, cur, main, sub) => `<label class="sh-opt"><input type="radio" name="${name}" value="${val}" ${String(cur) === String(val) ? 'checked' : ''}>${box(String(cur) === String(val))}<span class="sh-main">${main}</span>${sub ? `<span class="sh-sub">${sub}</span>` : ''}</label>`;
     return `
       <div class="sheet-desk"><form class="sheet" id="sheetForm" aria-label="${t('nav_sheet')}">
         <div class="sh-top"><span>葉澄 HASUMI MATCHA</span><span>ORDER SHEET</span></div>
-        <h1 class="sh-title">${ja ? '注文用紙' : 'Order sheet'}</h1>
+        <${o.h || 'h1'} class="sh-title">${ja ? '注文用紙' : 'Order sheet'}</${o.h || 'h1'}>
         <fieldset><legend><span class="sh-n">01</span>${ja ? '種類' : 'Type'}</legend><div class="sh-grid two">
           ${HS.PRESETS.map((p) => row('preset', p.id, sh.preset, L(p), L({ ja: p.dja, en: p.den }))).join('')}</div></fieldset>
         <fieldset><legend><span class="sh-n">02</span>${ja ? 'グラム' : 'Grams'}</legend><div class="sh-grid three">
@@ -773,49 +783,121 @@
         <fieldset><legend><span class="sh-n">04</span>${ja ? '量' : 'Quantity'}</legend>
           <div class="sh-qty"><button type="button" data-shq="-1" aria-label="${ja ? '減らす' : 'Less'}">−</button><output id="shQty">${sh.qty}</output><button type="button" data-shq="1" aria-label="${ja ? '増やす' : 'More'}">+</button></div></fieldset>
         <div class="sh-foot"><div class="sh-total"><span>${ja ? '合計' : 'Total'}</span><b class="num" id="shTotal">${yen(lineTotal(it))}</b></div>
-          <button class="sh-go" type="button" data-sheetnext>${ja ? 'ラベルを貼る' : 'Label it'}　→</button></div>
+          <button class="sh-go" type="button" data-sheetnext>${ja ? 'ラベルを貼る' : 'Label it'}　${o.h ? '↓' : '→'}</button></div>
+        ${o.after || ''}
       </form></div>`;
   }
   views.sheet = {
     title: () => t('nav_sheet'),
     html: () => sheetHtml(),
-    mount: () => {
-      const f = $('#sheetForm');
-      f.addEventListener('change', (e) => {
-        const el = e.target; if (!el.name) return;
-        S.sheet[el.name] = el.name === 'size' ? +el.value : el.value; save();
-        $$(`input[name="${el.name}"]`, f).forEach((x) => x.nextElementSibling.classList.toggle('on', x.checked));
-        $('#shTotal').textContent = yen(lineTotal(sheetItem()));
-      });
-      f.addEventListener('click', (e) => {
-        if (e.target.closest('[data-sheetnext]')) { go('#/sheet/label'); return; }
-        const b = e.target.closest('[data-shq]'); if (!b) return;
-        S.sheet.qty = Math.max(1, Math.min(10, S.sheet.qty + +b.dataset.shq)); save();
-        $('#shQty').textContent = S.sheet.qty; $('#shTotal').textContent = yen(lineTotal(sheetItem()));
-      });
-    },
+    mount: () => mountSheet(() => go('#/sheet/label')),
   };
+  function mountSheet(onNext, onChange) {
+    const f = $('#sheetForm');
+    const upd = () => { $('#shTotal').textContent = yen(lineTotal(sheetItem())); onChange && onChange(); };
+    f.addEventListener('change', (e) => {
+      const el = e.target; if (!el.name) return;
+      S.sheet[el.name] = el.name === 'size' ? +el.value : el.value; save();
+      $$(`input[name="${el.name}"]`, f).forEach((x) => x.nextElementSibling.classList.toggle('on', x.checked));
+      upd();
+    });
+    f.addEventListener('click', (e) => {
+      if (e.target.closest('[data-sheetnext]')) { onNext(); return; }
+      const b = e.target.closest('[data-shq]'); if (!b) return;
+      S.sheet.qty = Math.max(1, Math.min(10, S.sheet.qty + +b.dataset.shq)); save();
+      $('#shQty').textContent = S.sheet.qty; upd();
+    });
+  }
+  function labelStage() {
+    const it = sheetItem(), pr = sheetPreset(), c = cont(it.cont), [l, tp, w, h] = c.box;
+    const lines = ['HASUMI', pr.en.toUpperCase(), `${it.size}g`, `No. ${code(it)}`];
+    return `<div class="stage"><img src="img/${c.img}.jpg" alt="${esc(L(c))}">
+          <div class="plabel" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%">${lines.map((x, i) => `<span class="pl-l pl-${i}" style="--n:${x.length};--d:${0.9 + i * 0.45}s">${esc(x)}</span>`).join('')}</div></div>
+        <p class="sh-sum"><span>${esc(L(pr))} ・ ${it.size}g ・ ${esc(L(c))} × ${it.qty}</span><b class="num">${yen(lineTotal(it))}</b></p>`;
+  }
+  function sheetToCart() {
+    const it = sheetItem();
+    const same = S.cart.find((x) => ['size', 'b', 'a', 'u', 'm', 'name', 'wrap', 'card', 'sub', 'cont'].every((k) => x[k] === it[k]));
+    let capped = false;
+    if (same) { capped = same.qty + it.qty > 10; same.qty = Math.min(10, same.qty + it.qty); }
+    else S.cart.push(Object.assign(it, { id: Math.random().toString(36).slice(2, 9) }));
+    save();
+    return { it: same || it, updated: !!same, capped };
+  }
   views['sheet/label'] = {
     title: () => (S.lang === 'ja' ? 'ラベルを貼った商品' : 'Your labeled tea'),
     html: () => {
-      const ja = S.lang === 'ja', it = sheetItem(), pr = sheetPreset(), c = cont(it.cont), [l, tp, w, h] = c.box;
-      const lines = ['HASUMI', pr.en.toUpperCase(), `${it.size}g`, `No. ${code(it)}`];
+      const ja = S.lang === 'ja';
       return `
       <div class="sheet-desk"><div class="sheet sheet-done">
         <div class="sh-top"><span>葉澄 HASUMI MATCHA</span><span>ORDER SHEET</span></div>
-        <div class="stage"><img src="img/${c.img}.jpg" alt="${esc(L(c))}">
-          <div class="plabel" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%">${lines.map((x, i) => `<span class="pl-l pl-${i}" style="--n:${x.length};--d:${0.9 + i * 0.45}s">${esc(x)}</span>`).join('')}</div></div>
-        <p class="sh-sum"><span>${esc(L(pr))} ・ ${it.size}g ・ ${esc(L(c))} × ${it.qty}</span><b class="num">${yen(lineTotal(it))}</b></p>
+        ${labelStage()}
         <div class="sh-foot"><a class="sh-back" href="#/sheet">← ${ja ? '用紙に戻る' : 'Back to the sheet'}</a><button class="sh-go" type="button" data-sheetorder>${ja ? 'この内容で注文する' : 'Order this'}　→</button></div>
       </div></div>`;
     },
     mount: () => {
-      $('[data-sheetorder]').addEventListener('click', () => {
-        const it = sheetItem();
-        const same = S.cart.find((x) => ['size', 'b', 'a', 'u', 'm', 'name', 'wrap', 'card', 'sub', 'cont'].every((k) => x[k] === it[k]));
-        if (same) same.qty = Math.min(10, same.qty + it.qty);
-        else S.cart.push(Object.assign(it, { id: Math.random().toString(36).slice(2, 9) }));
-        S.co.step = 0; save(); go('#/checkout');
+      $('[data-sheetorder]').addEventListener('click', () => { sheetToCart(); S.co.step = 0; save(); go('#/checkout'); });
+    },
+  };
+
+  /* ---------- 1ページ版（説明 → 選ぶ → ラベル → カート まで1枚で） ---------- */
+  views.one = {
+    title: () => (S.lang === 'ja' ? 'オーダーメイド抹茶' : 'Made-to-order matcha'),
+    html: () => {
+      const ja = S.lang === 'ja';
+      return `
+    <section class="hero ${S.lang}">
+      <div class="hero-text">
+        <h1 class="hero-v ${S.lang}">${esc(t('hero_v'))}</h1>
+        <div class="hero-side">
+          <p class="lead">${t('hero_lead')}</p>
+          <div class="hero-actions"><button class="btn" data-jump="order">${ja ? '注文する' : 'Order now'}</button></div>
+          <p class="hero-note">${t('hero_note')}</p>
+        </div>
+      </div>
+      <div class="hero-img"><img src="img/${({ kasumi: 'hero-can', yoru: 'hero-yoru', pop: 'hero-pop', gallery: 'hero-gallery', shu: 'hero-shu', lab: 'hero-lab', label: 'hero-label', machiya: 'hero-machiya', film: 'hero-film' })[S.theme]}.jpg" alt="${ja ? '抹茶の雫がかかった缶と、抹茶をすくった茶匙' : 'A tin with matcha powder, beside a scoop of matcha'}" style="object-position:${({ kasumi: '72% 50%', yoru: '70% 50%', pop: '60% 50%', gallery: '50% 50%', shu: '60% 50%', lab: '62% 50%', label: '62% 50%', machiya: '64% 50%', film: '66% 50%' })[S.theme]}"></div>
+    </section>
+
+    <section class="sec" id="o-how"><div class="wrap">
+      <div class="sec-head"><h2>${t('how_title')}</h2></div>
+      <ol class="how">${t('how').map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+    </div></section>
+
+    <section class="one-order" id="o-order">
+      ${sheetHtml({ h: 'h2', after: '<div class="one-label" id="oneLabel" hidden></div>' })}
+    </section>
+
+    <section class="sec" id="o-shop"><div class="wrap split rev">
+      <div class="ph wide"><img src="img/blending.jpg" alt="${ja ? '抹茶を茶こしでふるう手元' : 'Hands sifting matcha'}" loading="lazy"></div>
+      <div class="txt"><h2>${t('shop_title')}</h2><p class="lead">${t('shop_lead')}</p></div>
+    </div></section>
+
+    <section class="sec" id="o-voice"><div class="wrap">
+      <div class="sec-head"><h2>${t('reviews_title')}</h2></div>
+      <div class="reviews">${HS.REVIEWS.map((r) => `<figure class="review" style="margin:0"><q>${L(r)}</q><figcaption class="who">${r.name}<b>${t('blend_no')} ${r.blend}</b></figcaption></figure>`).join('')}</div>
+    </div></section>
+
+    <section class="sec" id="o-faq"><div class="wrap">
+      <div class="sec-head"><h2>${t('nav_faq')}</h2></div>
+      ${faqList(HS.FAQ)}
+      <p style="margin-top:36px"><button class="btn" data-jump="order">${ja ? '注文用紙に戻る' : 'Back to the order sheet'}</button></p>
+    </div></section>`;
+    },
+    mount: () => {
+      const box = $('#oneLabel'), ja = S.lang === 'ja';
+      const paint = () => {
+        box.innerHTML = `<div class="one-label-in">${labelStage()}
+          <div class="sh-foot"><span></span><button class="sh-go" type="button" data-oneadd>${ja ? 'カートに入れる' : 'Add to cart'}</button></div></div>`;
+      };
+      mountSheet(() => {
+        paint(); box.hidden = false;
+        $('[data-sheetnext]').hidden = true;
+        const top = box.getBoundingClientRect().top + scrollY - ($('#siteHeader') ? $('#siteHeader').offsetHeight : 0) - 16;
+        scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }, () => { if (!box.hidden) paint(); });
+      box.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-oneadd]')) return;
+        const r = sheetToCart(); bumpCart(); openAdded(r.it, r.updated, r.capped);
       });
     },
   };
@@ -831,6 +913,7 @@
     if ('tbtoggle' in ds) { themeOpen = !themeOpen; renderThemeBar(); $('[data-tbtoggle]').focus(); return; }
     if (ds.theme) { S.theme = ds.theme; save(); render.focusSel = null; render.keepScroll = true; const y = scrollY; render(); scrollTo(0, y); $(`[data-theme="${ds.theme}"]`) && $(`[data-theme="${ds.theme}"]`).focus(); return; }
     if (ds.lang) { S.lang = ds.lang; save(); render.focusSel = `[data-lang="${ds.lang}"]`; render.keepScroll = true; const y = scrollY; render(); scrollTo(0, y); return; }
+    if (ds.jump) { e.preventDefault(); if (el.closest('#drawer')) closeDrawer(true); jump(ds.jump); return; }
     if (el.id === 'menuBtn') { openMenu(); return; }
     if (el.closest('#drawer') && el.tagName === 'A') { closeDrawer(); return; }
     if ('quiz' in ds) { Q = { i: 0, ans: [] }; renderQuiz(); return; }
